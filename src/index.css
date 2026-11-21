@@ -1,0 +1,615 @@
+:root {
+  color-scheme: light;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #192a40;
+  background: #f2f5f9;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, box-shadow .15s;
+}
+
+button:focus-visible, textarea:focus-visible {
+  outline: 3px solid #76b9ff;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#toolbar {
+  min-height: 78px;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: white;
+  border-bottom: 1px solid #dfe6ef;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: #e6f6f2;
+  color: #098b70;
+  font-size: 29px;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #78879b;
+  margin-top: 2px;
+}
+
+.mode-switch {
+  display: flex;
+  padding: 4px;
+  border-radius: 11px;
+  background: #eef2f6;
+  gap: 3px;
+}
+
+.mode-switch button {
+  border: 0;
+  background: transparent;
+  color: #66768c;
+  padding: 9px 28px;
+  border-radius: 8px;
+}
+
+.mode-switch button.active {
+  background: white;
+  color: #126d5a;
+  box-shadow: 0 2px 5px #1b354015;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.secondary, .primary {
+  border-radius: 9px;
+  padding: 10px 17px;
+}
+
+.secondary {
+  border: 1px solid #d9e1ea;
+  background: white;
+  color: #3f5168;
+}
+
+.secondary:hover {
+  background: #f1f5f9;
+}
+
+.primary {
+  border: 1px solid #08775f;
+  background: #09836a;
+  color: white;
+  box-shadow: 0 3px 7px #09836a24;
+}
+
+.primary:hover {
+  background: #066b56;
+}
+
+.primary span {
+  margin-right: 7px;
+  font-size: 17px;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 28px 0;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  background: white;
+  border: 1px solid #dce3eb;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 7px 24px #18345006;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#pageContainer {
+  display: grid;
+  grid-template-columns: minmax(0, calc((100% - 8px) * .75)) 8px minmax(0, 1fr);
+  height: 100%;
+}
+
+#blocksPane, #outputPane, #pythonWorkspace {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.pane-heading {
+  min-height: 46px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid #e4eaf1;
+  background: #fbfcfe;
+}
+
+.muted {
+  font-size: 10px;
+  font-weight: 400;
+  color: #8794a5;
+}
+
+.file-badge {
+  color: #8391a4;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+#blocklyDiv {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+#paneDivider {
+  cursor: col-resize;
+  background: #edf1f6;
+  touch-action: none;
+  border-inline: 1px solid #e1e7ee;
+}
+
+#paneDivider:hover, #paneDivider:focus-visible, #paneDivider.dragging {
+  background: #85cdbb;
+}
+
+body.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+#outputPane {
+  background: #f8fafc;
+}
+
+#generatedCode {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  padding: 22px 18px;
+  font: 12px/1.9 Consolas, monospace;
+  color: #376181;
+  tab-size: 4;
+}
+
+#outputPane > .pane-heading {
+  flex-wrap: wrap;
+}
+
+.preview-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.preview-zoom button {
+  padding: 3px 7px;
+  min-width: 28px;
+  font-size: 11px;
+  border-radius: 5px;
+}
+
+.pane-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-top: 1px solid #e4eaf1;
+  color: #8491a2;
+  font-size: 10px;
+  background: #fbfcfe;
+}
+
+.editor-surface {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #152336;
+  padding: 22px 0;
+}
+
+.editor-gutter {
+  flex: 0 0 60px;
+  color: #62748c;
+  text-align: right;
+  padding-right: 18px;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+  font: 14px/24px Consolas, monospace;
+}
+
+#pythonEditor {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  border: 0;
+  outline-offset: -3px;
+  background: transparent;
+  color: #dfecf8;
+  padding: 0 24px 0 8px;
+  font: 14px/24px Consolas, monospace;
+  tab-size: 4;
+  caret-color: #62d8b9;
+}
+
+.python-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #e7bd56;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.workspace-footer {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  color: #7d8ca1;
+}
+
+.workspace-footer > :last-child {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+#statusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  min-height: 36px;
+  padding: 8px 28px;
+  background: white;
+  border-top: 1px solid #dfe6ef;
+  color: #6f7d90;
+  font-size: 11px;
+}
+
+.connection-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  height: 7px;
+  width: 7px;
+  flex-shrink: 0;
+  background: #b1bdcc;
+  border-radius: 50%;
+}
+
+.status-dot.selected {
+  background: #0caa80;
+  box-shadow: 0 0 0 3px #0caa8015;
+}
+
+.blocklyToolbox {
+  background: #f7f9fc !important;
+  border-right: 1px solid #e4eaf1;
+}
+
+.blocklyTreeLabel {
+  font-family: 'Segoe UI', sans-serif !important;
+  font-size: 13px !important;
+}
+
+.blocklyTreeRow {
+  padding: 7px 10px !important;
+  height: auto !important;
+  margin: 3px 5px !important;
+  border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+  #toolbar {
+    padding: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .mode-switch {
+    order: 3;
+    width: 100%;
+  }
+  .mode-switch button {
+    flex: 1;
+  }
+  main {
+    padding: 16px 12px 0;
+  }
+  #statusBar {
+    padding: 8px 12px;
+    flex-wrap: wrap;
+  }
+  .muted, .workspace-footer > :last-child {
+    display: none;
+  }
+  .secondary, .primary {
+    padding: 9px 12px;
+  }
+}
+
+.program-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.program-settings label {
+  font-weight: 600;
+}
+
+.program-settings input {
+  border: 1px solid #d9e1ea;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font: inherit;
+  color: #192a40;
+  width: 160px;
+}
+
+@media (max-width: 1150px) {
+  #toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+#downloadOverlay {
+  width: min(440px, calc(100% - 32px));
+  padding: 34px;
+  border: 1px solid #dce3eb;
+  border-radius: 20px;
+  color: #192a40;
+  box-shadow: 0 24px 100px #071e4040;
+  text-align: center;
+}
+
+#downloadOverlay::backdrop {
+  background: #101d38a6;
+  backdrop-filter: blur(5px);
+}
+
+#transferIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 20px;
+  background: #e6f6f2;
+  color: #09836a;
+  font-size: 32px;
+}
+
+#downloadOverlay h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+#transferName {
+  color: #708096;
+  margin: 0 0 26px;
+  overflow-wrap: anywhere;
+}
+
+#transferProgress {
+  width: 100%;
+  height: 10px;
+  accent-color: #09836a;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#transferProgress::-webkit-progress-bar {
+  background: #edf1f6;
+}
+
+#transferProgress::-webkit-progress-value {
+  background: #09836a;
+  transition: width .2s;
+}
+
+.transfer-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-size: 12px;
+  color: #708096;
+  margin: 12px 0 24px;
+}
+
+#closeTransfer {
+  width: 100%;
+}
+
+#downloadOverlay.transfer-error #transferIcon {
+  background: #fff0ee;
+  color: #ba4034;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  color: #e1eaf5;
+  background: #0d1623;
+}
+
+[data-theme='dark'] #toolbar,
+[data-theme='dark'] #statusBar,
+[data-theme='dark'] .workspace,
+[data-theme='dark'] #downloadOverlay {
+  background: #152133;
+  border-color: #304158;
+  color: #e1eaf5;
+}
+
+[data-theme='dark'] .secondary,
+[data-theme='dark'] .program-settings input {
+  background: #1b2b40;
+  border-color: #3a4c65;
+  color: #e1eaf5;
+}
+
+[data-theme='dark'] .secondary:hover {
+  background: #293d55;
+}
+
+[data-theme='dark'] .mode-switch,
+[data-theme='dark'] #outputPane,
+[data-theme='dark'] .editor-surface {
+  background: #111c2b;
+}
+
+[data-theme='dark'] .mode-switch button {
+  color: #b5c4d7;
+}
+
+[data-theme='dark'] .mode-switch button.active {
+  background: #274638;
+  color: #a1f0d6;
+}
+
+[data-theme='dark'] .pane-heading,
+[data-theme='dark'] .pane-note {
+  background: #192638;
+  border-color: #304158;
+}
+
+[data-theme='dark'] .brand-sub,
+[data-theme='dark'] .muted,
+[data-theme='dark'] .file-badge,
+[data-theme='dark'] .pane-note,
+[data-theme='dark'] .workspace-footer,
+[data-theme='dark'] #transferName,
+[data-theme='dark'] .transfer-details {
+  color: #a4b5ca;
+}
+
+[data-theme='dark'] #generatedCode {
+  color: #a9cfee;
+}
+
+[data-theme='dark'] .editor-gutter {
+  color: #91a6c1;
+}
+
+[data-theme='dark'] #paneDivider {
+  background: #25344a;
+  border-color: #304158;
+}
+
+[data-theme='dark'] #paneDivider:hover,
+[data-theme='dark'] #paneDivider:focus-visible,
+[data-theme='dark'] #paneDivider.dragging {
+  background: #4c9c87;
+}
+
+[data-theme='dark'] .brand-icon,
+[data-theme='dark'] #transferIcon {
+  background: #214137;
+  color: #82e0c0;
+}
+
+[data-theme='dark'] #downloadOverlay.transfer-error #transferIcon {
+  background: #4b282a;
+  color: #ffb1a6;
+}
+
+[data-theme='dark'] #transferProgress::-webkit-progress-bar {
+  background: #304158;
+}
+
+[data-theme='dark'] .blocklyToolbox {
+  background: #192638 !important;
+  border-color: #304158;
+}
+
+[data-theme='dark'] #blocklyDiv pattern line {
+  stroke: #33445c;
+}
+
+[data-theme='dark'] .blocklyBlockCanvas {
+  filter: saturate(0.75) brightness(0.94);
+}
+
+[data-theme='dark'] .blocklyWidgetDiv .goog-menu,
+[data-theme='dark'] .blocklyDropDownDiv {
+  background: #213148;
+  border-color: #60758f;
+  color: #e1eaf5;
+}
+
+[data-theme='dark'] .blocklyWidgetDiv .goog-menuitem {
+  color: #e1eaf5;
+}
+
+[data-theme='dark'] .blocklyWidgetDiv .goog-menuitem-highlight {
+  background: #354e6c;
+}

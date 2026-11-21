@@ -1,0 +1,28 @@
+{
+  "name": "sk201-blockly",
+  "version": "13.4.0",
+  "description": "Blockly and Python editor for the Abilix SK201 with Web Serial downloads",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "build": "webpack --mode production",
+    "start": "webpack serve --open --mode development",
+    "start:https": "webpack serve --open --mode development --server-type https"
+  },
+  "keywords": [
+    "blockly"
+  ],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "css-loader": "^7.1.5",
+    "html-webpack-plugin": "^5.6.7",
+    "source-map-loader": "^5.0.0",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.111.1",
+    "webpack-cli": "^7.2.3",
+    "webpack-dev-server": "^6.0.0"
+  },
+  "dependencies": {
+    "blockly": "^13.4.0"
+  }
+}
