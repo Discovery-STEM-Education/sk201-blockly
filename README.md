@@ -19,6 +19,16 @@ npm test
 
 Production files are written to `dist/`.
 
+## GitHub Pages
+
+In the repository's **Settings > Pages**, select **GitHub Actions** as the build
+and deployment source. Push to `main` to run `.github/workflows/pages.yml`, or run
+it manually from the Actions tab. The workflow installs dependencies with
+`npm ci`, runs tests, builds the app, and deploys `dist/` to Pages.
+
+No personal access token or committed build files are needed. The published site
+uses HTTPS, so Web Serial works in supported desktop browsers.
+
 ## Source layout
 
 - `index.js` initializes Blockly and connects the editor, file controls, and robot.

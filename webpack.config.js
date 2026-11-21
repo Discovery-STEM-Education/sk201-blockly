@@ -7,6 +7,8 @@ const config = {
   output: {
     // Compile the source files into a bundle.
     filename: 'bundle.js',
+    // Relative assets work on both a Pages project URL and a custom domain.
+    publicPath: './',
     path: path.resolve(__dirname, 'dist'),
     clean: true,
   },
