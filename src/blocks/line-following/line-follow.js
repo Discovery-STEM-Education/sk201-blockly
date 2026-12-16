@@ -1,3 +1,4 @@
+import {robotCall} from '../robot-call.js';
 import * as Blockly from 'blockly';
 import { LINE_FOLLOW, LINE_FOLLOW_COLOUR } from './constants.js';
 
@@ -10,7 +11,7 @@ forBlock[LINE_FOLLOW] = function (block, generator) {
     ? block.getFieldValue('CROSSING_TIME')
     : 0.05;
 
-  return `robot.WER_LineWay_C(${speed}, ${intersection}, ${crossingTime})\n`;
+  return robotCall(generator, "WER_LineWay_C", [speed, intersection, crossingTime]) + "\n";
 };
 
 // The settings block displayed inside the cog.

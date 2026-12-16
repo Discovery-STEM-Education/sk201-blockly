@@ -5,6 +5,7 @@
  */
 
 import {MAIN_BLOCK} from './blocks/main.js';
+import {robotCategories} from './blocks/robot.js';
 import { LINE_FOLLOW_COLOUR, TOOLBOX_LINE_FOLLOWING_BLOCKS } from './blocks/line-following.js';
 
 export const toolbox = {
@@ -23,6 +24,7 @@ export const toolbox = {
       colour: LINE_FOLLOW_COLOUR,
       contents: TOOLBOX_LINE_FOLLOWING_BLOCKS,
     },
+    ...robotCategories,
     {
       kind: 'category',
       name: 'Logic',
