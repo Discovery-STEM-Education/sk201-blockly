@@ -34,8 +34,17 @@
         </div>
       </section>
       <section id="pythonWorkspace" class="workspace" aria-label="Python editor" hidden>
-        <div class="pane-heading"><span><span class="python-dot" aria-hidden="true"></span> main.py</span><span class="file-badge">PYTHON</span></div>
-        <div class="editor-surface"><div class="editor-gutter" aria-hidden="true" id="lineNumbers">1</div><textarea id="pythonEditor" aria-label="Python source code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+        <div class="pane-heading"><span><span class="python-dot" aria-hidden="true"></span> main.py</span><button id="helpToggle" class="secondary" aria-expanded="true" aria-controls="pythonHelp">Robot API</button></div>
+        <div class="python-layout">
+          <div class="editor-surface"><div class="editor-gutter" aria-hidden="true" id="lineNumbers">1</div><textarea id="pythonEditor" aria-label="Python source code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+          <aside id="pythonHelp" aria-label="Robot API help">
+            <div class="api-details" aria-live="polite">
+              <code id="signature"></code>
+              <p id="parameterHint"></p>
+            </div>
+            <div id="completions" aria-label="Robot suggestions"></div>
+          </aside>
+        </div>
         <div class="pane-note"><span>Independent Python workspace</span><span id="pythonSaveStatus" role="status">Saved locally</span></div>
       </section>
       <div class="workspace-footer"><span id="modeHint">Place blocks inside Main to run them. Loose blocks are inactive.</span><span>MAKE SOMETHING MOVE ↗</span></div>

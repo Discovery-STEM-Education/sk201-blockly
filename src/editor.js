@@ -59,7 +59,7 @@ export function setupEditor(onBlocksVisible, getBlocksCode) {
     lineNumbers.scrollTop = editor.scrollTop;
   });
   editor.addEventListener('keydown', (event) => {
-    if (event.key !== 'Tab') return;
+    if (event.defaultPrevented || event.key !== 'Tab') return;
     event.preventDefault();
     editor.setRangeText('    ', editor.selectionStart, editor.selectionEnd, 'end');
     saveSource();

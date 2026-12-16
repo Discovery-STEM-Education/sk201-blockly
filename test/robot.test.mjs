@@ -24,7 +24,7 @@ function add(workspace, type) {
 test('every robot toolbox entry generates Python with its default arguments', t => {
   const workspace = new Blockly.Workspace();
   t.after(() => workspace.dispose());
-  const visibleTypes = Object.keys({...robot, ...line}).filter(type => !['initialize_five', 'turn_deviation'].includes(type));
+  const visibleTypes = Object.keys({...robot, ...line}).filter(type => !['initialize_five', 'turn_deviation', 'robot_get_instant_incoder'].includes(type));
   assert.deepEqual(entries.map(entry => entry.type).sort(), visibleTypes.sort());
   let next = workspace.newBlock(MAIN_BLOCK).getInput('BODY').connection;
   for (const {type} of entries) {
@@ -42,10 +42,11 @@ test('every robot toolbox entry generates Python with its default arguments', t 
   assert.equal(code.match(/^    robot\./gm).length, entries.length);
   assert.match(code, /robot\.WER_InitRobot\(1, -1, 2, 1, 1\)/);
   assert.match(code, /robot\.set_double_motor_encoder\(1, 40, 2, 40, 1, 360\)/);
-  assert.match(code, /robot\.print\(robot\.get_instant_incoder\(1\)\)/);
+  assert.match(code, /robot\.print\(robot\.get_encoder\(1\)\)/);
   assert.match(code, /robot\.print\(robot\.get_mic\(\)\)/);
   assert.match(code, /robot\.WER_Around\(40, -40, 15\)/);
-  assert.doesNotMatch(code, /undefined|NaN|AdvancedWay_CS/);
+  assert.match(code, /robot\.WER_SetMotor_K\(0, 0\)/);
+  assert.doesNotMatch(code, /instant_incoder|undefined|NaN|AdvancedWay_CS/);
 });
 
 test('sensor expressions replace shadows and survive a project reload', t => {
@@ -65,14 +66,14 @@ test('sensor expressions replace shadows and survive a project reload', t => {
     /robot\.set_motor_time\(4, robot\.get_channel_gray\(12, 5\), 0\.25\)/);
 });
 
-test('Advanced contains only the three drive commands and line following keeps turns', t => {
+test('Advanced contains drive and stop commands and line following keeps turns', t => {
   const workspace = new Blockly.Workspace();
   t.after(() => workspace.dispose());
   const types = name => toolbox.contents.find(category => category.name === name)
     .contents.map(entry => entry.type);
-  assert.deepEqual(types('Advanced'), ['robot_wer_setmotor_k', 'robot_wer_setmotor_t', 'robot_wer_setmotor_e']);
+  assert.deepEqual(types('Advanced'), ['robot_wer_setmotor_k', 'robot_stop_drive', 'robot_wer_setmotor_t', 'robot_wer_setmotor_e']);
   assert.ok(types('Line Following').includes('robot_wer_around'));
-  for (const type of [...types('Advanced'), 'robot_wer_around', 'robot_set_double_motor_time']) {
+  for (const type of [...types('Advanced').filter(type => type !== 'robot_stop_drive'), 'robot_wer_around', 'robot_set_double_motor_time']) {
     assert.equal(add(workspace, type).getInputsInline(), true);
   }
 });
@@ -110,4 +111,17 @@ test('older turns keep their deviation socket until a direction is selected', t 
   turn.compose(settings);
   assert.equal(turn.getInput('DEVIATION'), null);
   assert.match(generateProgram(pythonGenerator, workspace), /WER_Around\(40, -40, 15\)/);
+});
+
+test('Get Encoder takes one motor port and can be displayed', t => {
+  const workspace = new Blockly.Workspace();
+  t.after(() => workspace.dispose());
+  const display = add(workspace, 'robot_print');
+  const encoder = add(workspace, 'robot_get_encoder');
+  workspace.newBlock(MAIN_BLOCK).getInput('BODY').connection.connect(display.previousConnection);
+  display.getInput('CONTENT').connection.connect(encoder.outputConnection);
+  for (const port of ['1', '2', '3', '4']) {
+    encoder.setFieldValue(port, 'MOTOR');
+    assert.ok(generateProgram(pythonGenerator, workspace).includes(`robot.print(robot.get_encoder(${port}))`));
+  }
 });

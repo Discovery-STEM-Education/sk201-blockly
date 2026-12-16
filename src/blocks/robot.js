@@ -18,8 +18,7 @@ const motorBlocks = [
   motors('set_double_motor_encoder', 'motor %1 at %2 and %3 at %4\nuntil encoder %5 reaches %6',
     [...pair(), motor('ENC_PORT'), encoder()]),
   motors('reset_encoder', 'reset encoder %1', [motor()]),
-  motors('get_encoder', 'encoder %1', [motor()], 'Number'),
-  motors('get_instant_incoder', 'instant encoder %1', [motor()], 'Number'),
+  motors('get_encoder', 'get encoder %1', [motor()], 'Number'),
 ];
 
 const sensorBlocks = [
@@ -61,7 +60,9 @@ const groups = [
   ['Sensors', sensorBlocks],
   ['Controller', controllerBlocks],
 ];
-const modules = groups.flatMap(([, blocks]) => blocks);
+// Keep old projects readable without offering the unverified reporter in Motors.
+const legacyInstant = motors('get_instant_incoder', 'instant encoder %1', [motor()], 'Number');
+const modules = [...groups.flatMap(([, blocks]) => blocks), legacyInstant];
 export const robotBlocks = Blockly.common.createBlockDefinitionsFromJsonArray(
   modules.map(({block}) => block),
 );
