@@ -16,6 +16,7 @@ import {setupPaneResize, setupCompactLayout} from './layout.js';
 import {setupProjectFiles} from './project-files.js';
 import {setupTheme} from './theme.js';
 import {setupPreviewZoom} from './preview-zoom.js';
+import {setupPythonHelp} from './python-help.js';
 import './index.css';
 
 Blockly.common.defineBlocks(mainBlocks);
@@ -40,6 +41,7 @@ const workspace = Blockly.inject(blocklyDiv, {
 theme.attachWorkspace(workspace);
 const codeDiv = document.querySelector('#generatedCode code');
 setupPreviewZoom();
+setupPythonHelp();
 const editor = setupEditor(
   () => Blockly.svgResize(workspace),
   () => {

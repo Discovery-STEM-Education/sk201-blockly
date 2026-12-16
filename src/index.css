@@ -673,3 +673,50 @@ body.resizing {
 .robotCommand > .blocklyShadow > .blocklyPath {
   fill: var(--command-colour);
 }
+
+.python-layout {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.python-layout .editor-surface { min-width: 0; }
+#helpToggle { padding: 6px 12px; }
+#helpToggle[aria-expanded='true'] { color: #e6fff7; background: #08775f; }
+#pythonHelp {
+  display: flex;
+  flex-direction: column;
+  width: clamp(270px, 30%, 390px);
+  background: #192d43;
+  color: #e4eef9;
+  border-left: 1px solid #354960;
+  overflow: auto;
+}
+.api-details { padding: 18px; }
+#signature { font: 14px/1.8 Consolas, monospace; overflow-wrap: anywhere; }
+#signature mark { color: #103a32; background: #92edd2; border-radius: 4px; padding: 2px; }
+#parameterHint { color: #bdcde0; margin: 8px 0 0; font-size: 13px; line-height: 1.45; }
+#completions { overflow-y: auto; min-height: 48px; padding: 0 8px 8px; }
+#completions:empty { display: none; }
+#completions button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  font: 13px/20px Consolas, monospace;
+}
+#completions button:hover { background: #304761; }
+#completions button[aria-current] { background: #135e54; color: white; }
+@media (max-width: 900px) {
+  .python-layout { flex-direction: column; }
+  .editor-gutter { flex-basis: 35px; padding-right: 6px; }
+  #pythonHelp { width: 100%; max-height: 32dvh; border: 0; border-top: 1px solid #354960; }
+  .api-details { padding: 8px 12px; }
+  #parameterHint { font-size: 12px; margin-top: 2px; }
+  #completions { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+  #completions button { width: auto; flex: none; }
+  #pythonWorkspace > .pane-heading { padding: 4px 10px; }
+}

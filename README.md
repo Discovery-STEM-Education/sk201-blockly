@@ -55,17 +55,16 @@ calculations, variables and sensor readings in place of their default values.
   The **Turn to line** cog selects center (15), left (1), right (5) or a custom
   input. These codes still need confirmation on the robot.
   Setup converts motor power percentages to factors, so −100% generates −1.
-- **Advanced** groups the three Drive commands for continuous, timed and
+- **Advanced** includes Stop Drive and commands for continuous, timed and
   encoder-based movement. Use **Initialise** to configure the left and right motors.
 - **Motors** controls individual motors and pairs by speed, time or encoder
-  count. Ports A through D generate numbers 1 through 4.
+  count. Get Encoder takes one motor port (A through D map to 1 through 4).
 - **Sensors** returns numeric readings, including individual channels of an
   integrated grayscale sensor.
 - **Controller** includes display, sound, LEDs, digital output, keys, waits,
   timers and EEPROM access.
 
-The method names follow the supplied Python signatures, including the spelling
-`get_instant_incoder`. The simulator and the undocumented condition variants
+Older projects can still load the retired Instant Encoder block. The simulator and the undocumented condition variants
 `WER_AdvancedWay_S`, `WER_AdvancedWay_CS`, `WER_SetMotor_S` and
 `WER_SetMotor_CS` are omitted. Standard math operations use Blockly's Math category.
 
@@ -77,3 +76,13 @@ order and optional output type. It creates the definition, toolbox defaults and
 generator together. Add entries to the appropriate group in `src/blocks/robot.js`
 or to `src/blocks/line-following/drive.js`. Custom blocks with additional state
 or conversions are registered in `src/blocks/line-following.js`.
+
+## Python editor help
+
+Add `import robot` to a Python program, then type `robot.` to see matching
+Abilix methods. Tap a suggestion or use the arrow keys and Enter or Tab.
+Escape dismisses suggestions. Outside suggestions, Tab indents four spaces.
+Move the caret inside a call to see the current parameter highlighted.
+The Robot API button toggles the panel beside the editor or below it on phones.
+
+Help uses the supplied robot signatures. It does not run Python or check types.
