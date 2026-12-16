@@ -12,6 +12,8 @@
         <button id="blocksMode" class="active" aria-pressed="true">Blocks</button>
         <button id="pythonMode" aria-pressed="false">Python</button>
       </nav>
+      <button id="menuToggle" class="secondary" aria-expanded="false" aria-controls="editorActions">Menu</button>
+      <div id="editorActions">
       <div class="program-settings"><label for="programName">Program name</label><input id="programName" value="ProgramA" autocomplete="off" spellcheck="false" /></div>
       <div class="toolbar-actions">
         <button id="themeToggle" class="secondary" aria-label="Dark mode" aria-pressed="false">Dark mode</button>
@@ -21,13 +23,14 @@
         <button id="selectRobotPort" class="secondary" disabled>Change port</button>
         <button id="downloadRobot" class="primary"><span aria-hidden="true">↓</span> Download</button>
       </div>
+      </div>
     </header>
     <main>
       <section id="blocksWorkspace" class="workspace" aria-label="Blocks editor">
         <div id="pageContainer">
           <div id="blocksPane"><div class="pane-heading"><span>Blocks workspace</span><span class="muted">Drag. Connect. Create.</span></div><div id="blocklyDiv"></div></div>
           <div id="paneDivider" role="separator" tabindex="0" aria-label="Resize blocks and code panes" aria-orientation="vertical" aria-controls="blocksPane outputPane" aria-valuemin="20" aria-valuemax="85" aria-valuenow="75"></div>
-          <div id="outputPane"><div class="pane-heading"><span>Python preview</span><div class="preview-zoom" role="group" aria-label="Python preview zoom"><button id="previewZoomOut" class="secondary" aria-label="Zoom out Python preview">&minus;</button><button id="previewZoomReset" class="secondary" aria-label="Reset Python preview zoom to 100 percent" title="Reset zoom">100%</button><button id="previewZoomIn" class="secondary" aria-label="Zoom in Python preview">+</button></div></div><pre id="generatedCode"><code></code></pre><div class="pane-note">Generated from your blocks · read only</div></div>
+          <div id="outputPane"><div class="pane-heading"><span class="preview-title">Python preview</span><button id="previewToggle" aria-expanded="false" aria-controls="generatedCode">Python preview</button><div class="preview-zoom" role="group" aria-label="Python preview zoom"><button id="previewZoomOut" class="secondary" aria-label="Zoom out Python preview">&minus;</button><button id="previewZoomReset" class="secondary" aria-label="Reset Python preview zoom to 100 percent" title="Reset zoom">100%</button><button id="previewZoomIn" class="secondary" aria-label="Zoom in Python preview">+</button></div></div><pre id="generatedCode"><code></code></pre><div class="pane-note">Generated from your blocks · read only</div></div>
         </div>
       </section>
       <section id="pythonWorkspace" class="workspace" aria-label="Python editor" hidden>

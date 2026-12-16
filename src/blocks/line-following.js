@@ -13,31 +13,37 @@ import {
 } from './line-following/line-follow.js';
 import {
   initialize,
-  initializeFive,
+  legacyInitialize,
   forBlock as initializeGenerators,
 } from './line-following/initialize.js';
 
-import {drive} from './line-following/drive.js';
+import {turn, deviation, deviationCode} from './line-following/turn.js';
+import {drive, lineCommands} from './line-following/drive.js';
 
 // Add each block and its generators here when extending this collection.
-const blockModules = [
+const lineModules = [
   {block: initialize, forBlock: initializeGenerators},
-  initializeFive,
   {block: line_follow, forBlock: lineFollowGenerators},
-  ...drive,
+  ...lineCommands,
+  turn,
 ];
+const blockModules = [...lineModules, ...drive];
 
 export const LINE_FOLLOWING_BLOCKS = blockModules.map(({block}) => block);
 
-export const TOOLBOX_LINE_FOLLOWING_BLOCKS = blockModules.map(({block: {type}, inputs}) => ({
+const toolboxEntry = ({block: {type}, inputs, extraState}) => ({
   kind: 'block',
-  type, inputs,
-}));
+  type, inputs, extraState,
+});
+
+export const TOOLBOX_LINE_FOLLOWING_BLOCKS = lineModules.map(toolboxEntry);
+export const TOOLBOX_ADVANCED_BLOCKS = drive.map(toolboxEntry);
 
 export const forBlock = Object.assign(
   Object.create(null),
+  {[deviation.type]: deviationCode},
   ...blockModules.map(module => module.forBlock),
 );
 
 export const lineFollowingBlocks =
-  Blockly.common.createBlockDefinitionsFromJsonArray(LINE_FOLLOWING_BLOCKS);
+  Blockly.common.createBlockDefinitionsFromJsonArray([...LINE_FOLLOWING_BLOCKS, legacyInitialize, deviation]);

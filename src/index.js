@@ -12,7 +12,7 @@ import {toolbox} from './toolbox.js';
 import {setupRobotSerial} from './robot-serial.js';
 import {generateProgram, prepareProgram} from './program.js';
 import {setupEditor} from './editor.js';
-import {setupPaneResize} from './layout.js';
+import {setupPaneResize, setupCompactLayout} from './layout.js';
 import {setupProjectFiles} from './project-files.js';
 import {setupTheme} from './theme.js';
 import {setupPreviewZoom} from './preview-zoom.js';
@@ -26,12 +26,15 @@ pythonGenerator.addReservedWords('main,robot');
 Object.assign(pythonGenerator.forBlock, forBlock, lineFollowingGenerators, robotGenerators);
 const blocklyDiv = document.getElementById('blocklyDiv');
 const theme = setupTheme();
+const compact = setupCompactLayout();
+// Leave room for the category rail and the widest robot flyout on small phones.
+const startScale = compact.matches ? Math.min(0.65, Math.max(0.5, (window.innerWidth - 116) / 350)) : 0.9;
 const workspace = Blockly.inject(blocklyDiv, {
   toolbox,
   theme: theme.getBlocklyTheme(),
   maxInstances: {[MAIN_BLOCK]: 1},
   grid: {spacing: 24, length: 2, colour: '#dce3ed', snap: false},
-  zoom: {controls: true, wheel: true, startScale: 0.9},
+  zoom: {controls: true, wheel: true, startScale, pinch: true},
   trashcan: true,
 });
 theme.attachWorkspace(workspace);

@@ -1,4 +1,13 @@
+import * as Blockly from 'blockly';
 import {Order} from 'blockly/python';
+
+// Blend the default number sockets into their command while keeping them replaceable.
+Blockly.Extensions.register('robot_inline_fields', function () {
+  const root = this.getSvgRoot?.();
+  if (!root) return;
+  root.classList.add('robotCommand');
+  root.style.setProperty('--command-colour', this.getColour());
+});
 
 export function robotCall(generator, method, args) {
   generator.definitions_.import_robot = 'import robot';
@@ -31,8 +40,11 @@ export function robotBlock(colour, method, message0, args = [], output = null) {
     }
     return arg;
   });
+  // Break long labels between groups of inputs without adding Python arguments.
+  message0 = message0.replaceAll('\n', () => ` %${args0.push({type: 'input_end_row'})} `);
   const block = {
     type, colour, message0, args0, inputsInline: true,
+    extensions: ['robot_inline_fields'],
     tooltip: `robot.${method}(${args.map(arg => arg.name.toLowerCase()).join(', ')})`,
     ...(output ? {output} : {previousStatement: null, nextStatement: null}),
   };

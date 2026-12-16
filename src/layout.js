@@ -43,3 +43,31 @@ export function setupPaneResize(blocklyDiv, resizeWorkspace) {
   resizeObserver.observe(blocklyDiv);
 
 }
+
+// CSS handles pane visibility so rotating back to desktop restores the split.
+export function setupCompactLayout() {
+  const compact = window.matchMedia('(max-width: 900px)');
+  const menu = document.getElementById('menuToggle');
+  const preview = document.getElementById('previewToggle');
+  const toolbar = document.getElementById('toolbar');
+  const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+  for (const button of [menu, preview]) {
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
+  document.addEventListener('pointerdown', event => {
+    if (!toolbar.contains(event.target)) closeMenu();
+  });
+  toolbar.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menu.focus();
+    }
+  });
+  toolbar.addEventListener('click', event => {
+    if (event.target.closest('button:not(#menuToggle)')) closeMenu();
+  });
+  compact.addEventListener('change', closeMenu);
+  return compact;
+}

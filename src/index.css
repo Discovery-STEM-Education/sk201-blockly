@@ -366,33 +366,8 @@ body.resizing {
   border-radius: 6px;
 }
 
-@media (max-width: 700px) {
-  #toolbar {
-    padding: 12px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .mode-switch {
-    order: 3;
-    width: 100%;
-  }
-  .mode-switch button {
-    flex: 1;
-  }
-  main {
-    padding: 16px 12px 0;
-  }
-  #statusBar {
-    padding: 8px 12px;
-    flex-wrap: wrap;
-  }
-  .muted, .workspace-footer > :last-child {
-    display: none;
-  }
-  .secondary, .primary {
-    padding: 9px 12px;
-  }
-}
+#editorActions { display: contents; }
+#menuToggle, #previewToggle { display: none; }
 
 .program-settings {
   display: flex;
@@ -612,4 +587,89 @@ body.resizing {
 
 [data-theme='dark'] .blocklyWidgetDiv .goog-menuitem-highlight {
   background: #354e6c;
+}
+
+@media (max-width: 900px) {
+  #toolbar {
+    position: relative;
+    z-index: 10;
+    min-height: 0;
+    padding: 6px 10px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .brand { font-size: 16px; gap: 6px; }
+  .brand-icon { width: 32px; height: 32px; font-size: 23px; }
+  .brand-sub, .muted, .workspace-footer, #blocksPane > .pane-heading,
+  #paneDivider, .preview-title, #outputPane .pane-note { display: none; }
+  .mode-switch button, #menuToggle { padding: 9px 12px; }
+  #menuToggle { display: block; }
+  #editorActions { display: none; }
+  #menuToggle[aria-expanded="true"] + #editorActions {
+    position: absolute;
+    top: 100%;
+    right: 6px;
+    width: min(330px, 100% - 12px);
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    background: inherit;
+    border: 1px solid #8491a244;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px #14243730;
+  }
+  .program-settings input { flex: 1; min-width: 0; font-size: 16px; }
+  .toolbar-actions button { flex: auto; padding: 10px; }
+  main { padding: 0; isolation: isolate; }
+  .workspace { border: 0; border-radius: 0; }
+  #pageContainer {
+    display: flex;
+    flex-direction: column;
+  }
+  #blocksPane { flex: 1; }
+  #outputPane { border-top: 1px solid #8491a244; }
+  #outputPane > .pane-heading { min-height: 40px; padding: 0 10px; }
+  #previewToggle {
+    display: block;
+    text-align: left;
+    flex: 1;
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+  }
+  #previewToggle::before { content: '▸ '; }
+  #previewToggle[aria-expanded="true"]::before { content: '▾ '; }
+  #outputPane:has(#previewToggle[aria-expanded="false"]) :is(.preview-zoom, #generatedCode) {
+    display: none;
+  }
+  #generatedCode { flex: none; height: 25dvh; padding: 8px 12px; }
+  .preview-zoom button { min-width: 34px; min-height: 34px; }
+  #pythonEditor { font-size: 16px; }
+  #statusBar { min-height: 26px; padding: 5px 10px; gap: 8px; font-size: 10px; }
+  #downloadStatus { text-align: right; }
+  .blocklyToolbox .blocklyToolboxCategory {
+    height: auto;
+    min-height: 36px;
+    line-height: 16px;
+    padding: 9px 6px 9px 8px !important;
+    border-left-width: 5px !important;
+  }
+  .blocklyToolbox .blocklyToolboxCategoryLabel {
+    font: 12px/16px system-ui, sans-serif;
+    white-space: normal;
+  }
+  .blocklyToolbox .blocklyToolboxCategoryIcon { display: none !important; }
+  .blocklyToolbox .blocklyTreeRowContentContainer { width: 67px; white-space: normal; }
+}
+
+@media (max-width: 365px) {
+  .brand-icon { display: none; }
+  .mode-switch button { padding-inline: 9px; }
+}
+
+.robotCommand > .blocklyShadow > .blocklyPath {
+  fill: var(--command-colour);
 }

@@ -50,9 +50,13 @@ Place commands inside Main or a function. The Python generator adds one
 `import robot` when the program uses robot blocks. Numeric sockets accept
 calculations, variables and sensor readings in place of their default values.
 
-- **Line Following** includes setup for one integrated sensor or five separate
-  sensors, grayscale setup, intersection following, turns and paired driving.
+- **Line Following** includes **Initialise**. Use its cog to select five separate
+  sensors. Leave the checkbox clear for one integrated sensor.
+  The **Turn to line** cog selects center (15), left (1), right (5) or a custom
+  input. These codes still need confirmation on the robot.
   Setup converts motor power percentages to factors, so −100% generates −1.
+- **Advanced** groups the three Drive commands for continuous, timed and
+  encoder-based movement. Use **Initialise** to configure the left and right motors.
 - **Motors** controls individual motors and pairs by speed, time or encoder
   count. Ports A through D generate numbers 1 through 4.
 - **Sensors** returns numeric readings, including individual channels of an

@@ -24,7 +24,8 @@ function add(workspace, type) {
 test('every robot toolbox entry generates Python with its default arguments', t => {
   const workspace = new Blockly.Workspace();
   t.after(() => workspace.dispose());
-  assert.equal(entries.length, Object.keys(robot).length + Object.keys(line).length);
+  const visibleTypes = Object.keys({...robot, ...line}).filter(type => !['initialize_five', 'turn_deviation'].includes(type));
+  assert.deepEqual(entries.map(entry => entry.type).sort(), visibleTypes.sort());
   let next = workspace.newBlock(MAIN_BLOCK).getInput('BODY').connection;
   for (const {type} of entries) {
     let block = add(workspace, type);
@@ -40,11 +41,10 @@ test('every robot toolbox entry generates Python with its default arguments', t 
   assert.equal(code.match(/import robot/g).length, 1);
   assert.equal(code.match(/^    robot\./gm).length, entries.length);
   assert.match(code, /robot\.WER_InitRobot\(1, -1, 2, 1, 1\)/);
-  assert.match(code, /robot\.WER_InitRobot_5\(1, -1, 2, 1, 1, 2, 3, 4, 5\)/);
   assert.match(code, /robot\.set_double_motor_encoder\(1, 40, 2, 40, 1, 360\)/);
   assert.match(code, /robot\.print\(robot\.get_instant_incoder\(1\)\)/);
   assert.match(code, /robot\.print\(robot\.get_mic\(\)\)/);
-  assert.match(code, /robot\.WER_Around\(40, -40, 0\)/);
+  assert.match(code, /robot\.WER_Around\(40, -40, 15\)/);
   assert.doesNotMatch(code, /undefined|NaN|AdvancedWay_CS/);
 });
 
@@ -63,4 +63,51 @@ test('sensor expressions replace shadows and survive a project reload', t => {
   Blockly.serialization.workspaces.load(Blockly.serialization.workspaces.save(workspace), workspace);
   assert.match(generateProgram(pythonGenerator, workspace),
     /robot\.set_motor_time\(4, robot\.get_channel_gray\(12, 5\), 0\.25\)/);
+});
+
+test('Advanced contains only the three drive commands and line following keeps turns', t => {
+  const workspace = new Blockly.Workspace();
+  t.after(() => workspace.dispose());
+  const types = name => toolbox.contents.find(category => category.name === name)
+    .contents.map(entry => entry.type);
+  assert.deepEqual(types('Advanced'), ['robot_wer_setmotor_k', 'robot_wer_setmotor_t', 'robot_wer_setmotor_e']);
+  assert.ok(types('Line Following').includes('robot_wer_around'));
+  for (const type of [...types('Advanced'), 'robot_wer_around', 'robot_set_double_motor_time']) {
+    assert.equal(add(workspace, type).getInputsInline(), true);
+  }
+});
+
+test('turn deviation dropdown generates the selected code after reload', t => {
+  const workspace = new Blockly.Workspace();
+  t.after(() => workspace.dispose());
+  const main = workspace.newBlock(MAIN_BLOCK);
+  const turn = add(workspace, 'robot_wer_around');
+  main.getInput('BODY').connection.connect(turn.previousConnection);
+  for (const [label, code] of [['left', '1'], ['right', '5'], ['center', '15']]) {
+    const current = workspace.getBlocksByType('robot_wer_around')[0];
+    assert.equal(current.getInput('DEVIATION'), null);
+    const dropdown = workspace.newBlock('turn_settings');
+    dropdown.setFieldValue(code, 'DEVIATION');
+    assert.equal(dropdown.getField('DEVIATION').getText(), label);
+    current.compose(dropdown);
+    dropdown.dispose();
+    Blockly.serialization.workspaces.load(Blockly.serialization.workspaces.save(workspace), workspace);
+    assert.ok(generateProgram(pythonGenerator, workspace).includes(`robot.WER_Around(40, -40, ${code})`));
+  }
+});
+
+test('older turns keep their deviation socket until a direction is selected', t => {
+  const workspace = new Blockly.Workspace();
+  t.after(() => workspace.dispose());
+  const main = workspace.newBlock(MAIN_BLOCK);
+  const turn = Blockly.serialization.blocks.append({
+    type: 'robot_wer_around',
+    inputs: {DEVIATION: {shadow: {type: 'math_number', fields: {NUM: 7}}}},
+  }, workspace);
+  main.getInput('BODY').connection.connect(turn.previousConnection);
+  assert.match(generateProgram(pythonGenerator, workspace), /WER_Around\(40, -40, 7\)/);
+  const settings = workspace.newBlock('turn_settings');
+  turn.compose(settings);
+  assert.equal(turn.getInput('DEVIATION'), null);
+  assert.match(generateProgram(pythonGenerator, workspace), /WER_Around\(40, -40, 15\)/);
 });
