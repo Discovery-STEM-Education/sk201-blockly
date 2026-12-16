@@ -1,3 +1,4 @@
+import {robotBlocks, forBlock as robotGenerators} from './blocks/robot.js';
 import * as Blockly from 'blockly';
 import {pythonGenerator} from 'blockly/python';
 import {forBlock} from './generators/python.js';
@@ -18,10 +19,11 @@ import {setupPreviewZoom} from './preview-zoom.js';
 import './index.css';
 
 Blockly.common.defineBlocks(mainBlocks);
+Blockly.common.defineBlocks(robotBlocks);
 Blockly.common.defineBlocks(lineFollowingBlocks);
 
-pythonGenerator.addReservedWords('main');
-Object.assign(pythonGenerator.forBlock, forBlock, lineFollowingGenerators);
+pythonGenerator.addReservedWords('main,robot');
+Object.assign(pythonGenerator.forBlock, forBlock, lineFollowingGenerators, robotGenerators);
 const blocklyDiv = document.getElementById('blocklyDiv');
 const theme = setupTheme();
 const workspace = Blockly.inject(blocklyDiv, {

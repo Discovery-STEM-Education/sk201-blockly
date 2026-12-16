@@ -44,24 +44,32 @@ uses HTTPS, so Web Serial works in supported desktop browsers.
 Blocks projects include both workspaces and the program name. Python files contain
 only the Python program. The blocks and Python editors remain independent.
 
-## Line-following blocks
+## Abilix blocks
 
-Keep each block definition and its Python generator together in
-`src/blocks/line-following/`. Each file exports its definition and a `forBlock` map:
+Place commands inside Main or a function. The Python generator adds one
+`import robot` when the program uses robot blocks. Numeric sockets accept
+calculations, variables and sensor readings in place of their default values.
 
-```js
-export const forBlock = Object.create(null);
+- **Line Following** includes setup for one integrated sensor or five separate
+  sensors, grayscale setup, intersection following, turns and paired driving.
+  Setup converts motor power percentages to factors, so −100% generates −1.
+- **Motors** controls individual motors and pairs by speed, time or encoder
+  count. Ports A through D generate numbers 1 through 4.
+- **Sensors** returns numeric readings, including individual channels of an
+  integrated grayscale sensor.
+- **Controller** includes display, sound, LEDs, digital output, keys, waits,
+  timers and EEPROM access.
 
-forBlock[BLOCK_TYPE] = function (block, generator) {
-  // Read fields and return the robot's Python command, ending with a newline.
-};
-```
+The method names follow the supplied Python signatures, including the spelling
+`get_instant_incoder`. The simulator and the undocumented condition variants
+`WER_AdvancedWay_S`, `WER_AdvancedWay_CS`, `WER_SetMotor_S` and
+`WER_SetMotor_CS` are omitted. Standard math operations use Blockly's Math category.
 
-Import the definition and generator map in `src/blocks/line-following.js`, and add
-them as a `{block, forBlock}` entry in `blockModules`. The collection builds the
-toolbox entries, Blockly definitions, and generator map from those entries.
-`src/index.js` registers the collected generators with the Python generator.
+### Adding a robot block
 
-`initialize.js` currently contains a placeholder block definition. Its generator
-map is ready for `forBlock[INITIALIZE]` once the robot's initialization command is
-available.
+Use `robotBlock` from `src/blocks/robot-call.js` for simple calls. Its arguments
+are the colour, Python method name, Blockly label, inputs in Python argument
+order and optional output type. It creates the definition, toolbox defaults and
+generator together. Add entries to the appropriate group in `src/blocks/robot.js`
+or to `src/blocks/line-following/drive.js`. Custom blocks with additional state
+or conversions are registered in `src/blocks/line-following.js`.

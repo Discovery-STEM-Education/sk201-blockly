@@ -13,20 +13,25 @@ import {
 } from './line-following/line-follow.js';
 import {
   initialize,
+  initializeFive,
   forBlock as initializeGenerators,
 } from './line-following/initialize.js';
 
+import {drive} from './line-following/drive.js';
+
 // Add each block and its generators here when extending this collection.
 const blockModules = [
-  {block: line_follow, forBlock: lineFollowGenerators},
   {block: initialize, forBlock: initializeGenerators},
+  initializeFive,
+  {block: line_follow, forBlock: lineFollowGenerators},
+  ...drive,
 ];
 
 export const LINE_FOLLOWING_BLOCKS = blockModules.map(({block}) => block);
 
-export const TOOLBOX_LINE_FOLLOWING_BLOCKS = LINE_FOLLOWING_BLOCKS.map(({type}) => ({
+export const TOOLBOX_LINE_FOLLOWING_BLOCKS = blockModules.map(({block: {type}, inputs}) => ({
   kind: 'block',
-  type,
+  type, inputs,
 }));
 
 export const forBlock = Object.assign(
